@@ -521,6 +521,8 @@ def build_pipeline(text_cols):
     remainder="passthrough",
   )
   brain = LGBMRegressor(
+    objective="huber",
+    alpha=0.8,
     n_estimators=1000,
     learning_rate=0.025,
     num_leaves=31,
