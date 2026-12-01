@@ -531,7 +531,8 @@ def build_pipeline(text_cols):
     subsample_freq=1,
     colsample_bytree=0.7,
     reg_lambda=3.0,
-    random_state=0,
+    reg_alpha=0.5,
+    random_state=seed,
     verbose=-1,
   )
   return Pipeline([("encode", encode_text), ("model", brain)])
