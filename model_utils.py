@@ -521,8 +521,6 @@ def build_pipeline(text_cols):
     remainder="passthrough",
   )
   brain = LGBMRegressor(
-    objective="huber",
-    alpha=0.8,
     n_estimators=1000,
     learning_rate=0.025,
     num_leaves=31,
@@ -531,8 +529,7 @@ def build_pipeline(text_cols):
     subsample_freq=1,
     colsample_bytree=0.7,
     reg_lambda=3.0,
-    reg_alpha=0.5,
-    random_state=seed,
+    random_state=0,
     verbose=-1,
   )
   return Pipeline([("encode", encode_text), ("model", brain)])
@@ -1192,8 +1189,8 @@ N_TREES = 600
 def _single_model(seed):
   return LGBMRegressor(
     n_estimators=N_TREES, learning_rate=0.02, num_leaves=31, min_child_samples=20,
-    subsample=0.8, subsample_freq=1, colsample_bytree=0.7,
-    reg_alpha=0.5, reg_lambda=3.0, random_state=seed, n_jobs=-1, verbose=-1,
+    subsample=0.8, subsample_freq=1, colsample_bytree=0.7, alpha=0.3,
+    reg_alpha=0.5, reg_lambda=3.0, random_state=seed, n_jobs=-1, verbose=-1, objective="huber"
   )
 
 def fit_bundle(train_df):
@@ -1222,6 +1219,7 @@ def fit_bundle(train_df):
     for k, (tr, va) in enumerate(splits):
       X_tr, X_va = _add_fold_te(X_base.iloc[tr], y_log[tr], X_base.iloc[va], cat_cols, 42 + k)
       m = _single_model(42 + k)
+      print(m.get_params()["objective"])
       m.fit(_prep_lgb(X_tr, cat_cols, cat_categories), y_log[tr])  # fixed trees, no early stopping
       oof[va] = np.clip(m.predict(_prep_lgb(X_va, cat_cols, cat_categories)), 0.0, MAX_LOG)
       models.append(m)
