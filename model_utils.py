@@ -1188,8 +1188,8 @@ def predict_hours(bundle, df):
 N_TREES = 600
 def _single_model(seed):
   return LGBMRegressor(
-    n_estimators=N_TREES, learning_rate=0.02, num_leaves=15, min_child_samples=40,
-    subsample=0.8, subsample_freq=1, colsample_bytree=0.5, alpha=0.3,
+    n_estimators=N_TREES, learning_rate=0.02, num_leaves=31, min_child_samples=20,
+    subsample=0.8, subsample_freq=1, colsample_bytree=0.7, alpha=0.15,
     reg_alpha=0.5, reg_lambda=3.0, random_state=seed, n_jobs=-1, verbose=-1, objective="huber"
   )
 
