@@ -1188,8 +1188,8 @@ def predict_hours(bundle, df):
 N_TREES = 600
 def _single_model(seed):
   return LGBMRegressor(
-    n_estimators=N_TREES, learning_rate=0.02, num_leaves=31, min_child_samples=20,
-    subsample=0.8, subsample_freq=1, colsample_bytree=0.7, alpha=0.5,
+    n_estimators=N_TREES, learning_rate=0.015, num_leaves=31, min_child_samples=20,
+    subsample=0.8, subsample_freq=1, colsample_bytree=0.7, alpha=0.35,
     reg_alpha=0.5, reg_lambda=3.0, random_state=seed, n_jobs=-1, verbose=-1, objective="huber"
   )
 
@@ -1213,7 +1213,7 @@ def fit_bundle(train_df):
     for c in cat_cols:
       cats = sorted(X_base[c].dropna().astype(str).unique().tolist())
       cat_categories[c] = cats if cats else ["__MISSING__"]
-    splits = _make_splits(y_log, _extract_buckets(df_clean, y_raw), 5)
+    splits = _make_splits(y_log, _extract_buckets(df_clean, y_raw), 10)
     oof = np.zeros(len(y_log))
     models = []
     for k, (tr, va) in enumerate(splits):
